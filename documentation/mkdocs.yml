@@ -1,0 +1,131 @@
+site_name: Datalab CLI
+site_description: Command-line interface for the Datalab document processing API
+site_url: https://cli.datalab.to
+
+repo_name: datalab/datalab-cli
+repo_url: https://github.com/datalab/datalab-cli
+
+theme:
+  name: material
+  palette:
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/datalab/datalab-cli
+    - icon: fontawesome/solid/globe
+      link: https://www.datalab.to
+
+copyright: Copyright &copy; 2024 Datalab
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Quickstart: getting-started/quickstart.md
+      - Configuration: getting-started/configuration.md
+  - Tutorials:
+      - Converting Documents: tutorials/convert-documents.md
+      - Extracting Data: tutorials/extract-data.md
+      - Filling Forms: tutorials/fill-forms.md
+      - Workflows: tutorials/workflows.md
+      - Agent Integration: tutorials/agent-integration.md
+  - Commands:
+      - Overview: commands/index.md
+      - convert: commands/convert.md
+      - extract: commands/extract.md
+      - segment: commands/segment.md
+      - fill: commands/fill.md
+      - track-changes: commands/track-changes.md
+      - create-document: commands/create-document.md
+      - extract-score: commands/extract-score.md
+      - files: commands/files.md
+      - workflows: commands/workflows.md
+      - cache: commands/cache.md
+  - Concepts:
+      - Caching: concepts/caching.md
+      - Checkpoints: concepts/checkpoints.md
+      - Output Formats: concepts/output-formats.md
+      - Rate Limits: concepts/rate-limits.md
+  - Reference:
+      - Environment Variables: reference/environment.md
+      - Exit Codes: reference/exit-codes.md
+      - Errors: reference/errors.md
