@@ -6,41 +6,29 @@ A powerful command-line interface for converting, extracting, and processing doc
 
 ## Features
 
-<div class="grid cards" markdown>
+### Document Conversion
 
--   :material-file-document-multiple:{ .lg .middle } **Document Conversion**
+Convert PDFs, images, and documents to markdown, HTML, JSON, or semantic chunks with high accuracy.
 
-    ---
+[Learn more](tutorials/convert-documents.md)
 
-    Convert PDFs, images, and documents to markdown, HTML, JSON, or semantic chunks with high accuracy.
+### Structured Extraction
 
-    [:octicons-arrow-right-24: Learn more](tutorials/convert-documents.md)
+Extract structured data from documents using JSON schemas. Get exactly the fields you need.
 
--   :material-database-search:{ .lg .middle } **Structured Extraction**
+[Learn more](tutorials/extract-data.md)
 
-    ---
+### Smart Caching
 
-    Extract structured data from documents using JSON schemas. Get exactly the fields you need.
+Built-in file-based caching reduces API costs on repeated requests. Pay once, query many.
 
-    [:octicons-arrow-right-24: Learn more](tutorials/extract-data.md)
+[Learn more](concepts/caching.md)
 
--   :material-cached:{ .lg .middle } **Smart Caching**
+### Agent-Friendly
 
-    ---
+JSON output to stdout, progress events to stderr. Designed for piping and AI agent integration.
 
-    Built-in file-based caching reduces API costs on repeated requests. Pay once, query many.
-
-    [:octicons-arrow-right-24: Learn more](concepts/caching.md)
-
--   :material-robot:{ .lg .middle } **Agent-Friendly**
-
-    ---
-
-    JSON output to stdout, progress events to stderr. Designed for piping and AI agent integration.
-
-    [:octicons-arrow-right-24: Learn more](tutorials/agent-integration.md)
-
-</div>
+[Learn more](tutorials/agent-integration.md)
 
 ---
 

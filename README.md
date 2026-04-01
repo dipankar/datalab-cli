@@ -1,21 +1,13 @@
-<div align="center">
-  <h1>Datalab CLI</h1>
-  <p><strong>Convert, extract, and process documents from the command line</strong></p>
+# Datalab CLI
 
-  <p>
-    <a href="https://crates.io/crates/datalab-cli"><img src="https://img.shields.io/crates/v/datalab-cli.svg" alt="Crates.io"></a>
-    <a href="https://github.com/dipankar/datalab-cli/actions"><img src="https://github.com/dipankar/datalab-cli/workflows/CI/badge.svg" alt="CI"></a>
-    <a href="https://github.com/dipankar/datalab-cli/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
-    <a href="https://crates.io/crates/datalab-cli"><img src="https://img.shields.io/crates/d/datalab-cli.svg" alt="Downloads"></a>
-  </p>
+**Convert, extract, and process documents from the command line**
 
-  <p>
-    <a href="#installation">Installation</a> •
-    <a href="#quick-start">Quick Start</a> •
-    <a href="#usage">Usage</a> •
-    <a href="https://github.com/dipankar/datalab-cli/tree/main/documentation">Documentation</a>
-  </p>
-</div>
+[![Crates.io](https://img.shields.io/crates/v/datalab-cli.svg)](https://crates.io/crates/datalab-cli)
+[![CI](https://github.com/dipankar/datalab-cli/workflows/CI/badge.svg)](https://github.com/dipankar/datalab-cli/actions)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/dipankar/datalab-cli/blob/main/LICENSE)
+[![Downloads](https://img.shields.io/crates/d/datalab-cli.svg)](https://crates.io/crates/datalab-cli)
+
+[Installation](#installation) | [Quick Start](#quick-start) | [Usage](#usage) | [Documentation](https://github.com/dipankar/datalab-cli/tree/main/documentation)
 
 ---
 
@@ -218,6 +210,4 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ---
 
-<div align="center">
-  <p>Built with Rust • Powered by <a href="https://www.datalab.to">Datalab</a></p>
-</div>
+Built with Rust | Powered by [Datalab](https://www.datalab.to)
