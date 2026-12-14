@@ -185,3 +185,13 @@ By contributing, you agree that your contributions will be licensed under the MI
 ---
 
 Thank you for contributing!
+
+## Finding work
+
+Open work for this project is on the public roadmap board: https://github.com/users/dipankar/projects/4. These labels mark issues ready for outside contributors:
+
+- `good first issue`: small and well defined, a good first contribution.
+- `help wanted`: the maintainer would welcome a contribution.
+- `agent-ready`: scoped with file pointers and acceptance criteria, suitable for a coding agent. See [AGENTS.md](AGENTS.md).
+
+Comment on an issue to claim it before you start. Questions are welcome in [Discussions](https://github.com/dipankar/datalab-cli/discussions). If you'd like mentoring while you contribute, see the [Open Source Mentorship Programme](https://github.com/dipankar/.github/discussions/2).
