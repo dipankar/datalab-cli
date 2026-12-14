@@ -74,7 +74,6 @@ When running interactively (TTY), progress events are streamed to stderr as JSON
 
 ```json
 {"type":"start","operation":"convert","file":"document.pdf"}
-{"type":"upload","bytes_sent":1048576,"total_bytes":2097152}
 {"type":"submit","request_id":"abc123"}
 {"type":"poll","status":"processing","elapsed_secs":0.5}
 {"type":"poll","status":"processing","elapsed_secs":1.2}
@@ -86,9 +85,10 @@ When running interactively (TTY), progress events are streamed to stderr as JSON
 | Type | Fields | Description |
 |------|--------|-------------|
 | `start` | `operation`, `file` | Operation started |
-| `upload` | `bytes_sent`, `total_bytes` | File upload progress |
+| `upload` | `bytes_sent`, `total_bytes` | Presigned upload (`files upload`) started and finished |
 | `submit` | `request_id` | Request submitted to API |
-| `poll` | `status`, `elapsed_secs` | Polling for completion |
+| `poll` | `status`, `elapsed_secs` | Polling for completion (`status` is `complete` or `failed` on the last poll) |
+| `retry` | `attempt`, `delay_secs`, `reason` | A transient failure is being retried (`rate_limited`, `http_503`, `connect_error`, `timeout`, ...) |
 | `cache_hit` | `cache_key` | Result found in cache |
 | `complete` | `elapsed_secs` | Operation completed |
 | `error` | `code`, `message` | Error occurred |
@@ -144,8 +144,12 @@ Color codes:
 Errors are output as JSON:
 
 ```json
-{"error":"Missing API key","code":"MISSING_API_KEY"}
+{"error":"Missing API key. Set DATALAB_API_KEY environment variable","code":"MISSING_API_KEY","message":"Missing API key. Set DATALAB_API_KEY environment variable","hint":"Set your API key:\n  export DATALAB_API_KEY=\"your-api-key\"","exit_code":3}
 ```
+
+`error` and `code` are stable. `message` repeats `error`; `hint` (a suggested
+fix), `status` (HTTP status, when there is one) and `exit_code` are included
+when relevant.
 
 ### Disabling Colors
 
@@ -163,7 +167,12 @@ datalab convert document.pdf
 | Code | Meaning |
 |------|---------|
 | `0` | Success |
-| `1` | Error |
+| `1` | API or processing error (including a failed job) |
+| `2` | Usage error: bad arguments or invalid input (e.g. schema JSON) |
+| `3` | Authentication/configuration error: missing API key, HTTP 401/403 |
+| `4` | Not found: local input file or remote resource (HTTP 404) |
+| `5` | Rate limited (HTTP 429) after automatic retries |
+| `6` | Network error or timeout |
 
 ### Using in Scripts
 

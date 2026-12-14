@@ -52,7 +52,7 @@ Use `--save-checkpoint` to enable efficient follow-up extraction or segmentation
 | `--add-block-ids` | Add block IDs for citation tracking | - |
 | `--disable-image-extraction` | Disable image extraction from document | - |
 | `--disable-image-captions` | Disable image caption generation | - |
-| `--timeout <SECS>` | Request timeout in seconds | `300` |
+| `--timeout <SECS>` | Overall timeout in seconds (submission and polling) | `300` |
 
 ### Cache Options
 

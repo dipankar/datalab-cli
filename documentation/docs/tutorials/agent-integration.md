@@ -10,7 +10,7 @@ The Datalab CLI is designed for programmatic use:
 
 - **JSON output**: All results are structured JSON
 - **Progress events**: Streamable status updates
-- **Exit codes**: Standard 0/1 for success/failure
+- **Exit codes**: 0 for success, distinct non-zero codes per failure class
 - **Quiet mode**: Suppress human-readable output
 
 ---
@@ -176,7 +176,12 @@ content=$(echo "$data" | jq -r '.content')
 | Code | Meaning |
 |------|---------|
 | `0` | Success |
-| `1` | Error |
+| `1` | API or processing error (including a failed job) |
+| `2` | Usage error: bad arguments or invalid input (e.g. schema JSON) |
+| `3` | Authentication/configuration error: missing API key, HTTP 401/403 |
+| `4` | Not found: local input file or remote resource (HTTP 404) |
+| `5` | Rate limited (HTTP 429) after automatic retries |
+| `6` | Network error or timeout |
 
 ### JSON Errors
 
@@ -187,7 +192,7 @@ datalab -q convert nonexistent.pdf 2>&1
 ```
 
 ```json
-{"error":"File not found: nonexistent.pdf","code":"FILE_NOT_FOUND"}
+{"error":"File not found: nonexistent.pdf","code":"FILE_NOT_FOUND","message":"File not found: nonexistent.pdf","hint":"...","exit_code":4}
 ```
 
 ### Pattern: Check and Handle

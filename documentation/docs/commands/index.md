@@ -88,7 +88,14 @@ datalab convert document.pdf --output result.json
 Errors are output to stderr. Exit codes:
 
 - `0` - Success
-- `1` - Error
+- `1` - API or processing error
+- `2` - Usage error / invalid input
+- `3` - Authentication or configuration error
+- `4` - Not found
+- `5` - Rate limited
+- `6` - Network error or timeout
+
+See the [exit codes reference](../reference/exit-codes.md).
 
 ```bash
 # Check exit code in scripts

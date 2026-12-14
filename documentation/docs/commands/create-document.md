@@ -39,7 +39,7 @@ Generate a Microsoft Word document (.docx) from markdown content. Useful for pro
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `--timeout <SECS>` | Request timeout in seconds | `300` |
+| `--timeout <SECS>` | Overall timeout in seconds (submission and polling) | `300` |
 
 ---
 

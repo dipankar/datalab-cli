@@ -43,7 +43,7 @@ Fill PDF or image forms with data. The CLI matches field names to form fields an
 |--------|-------------|---------|
 | `--max-pages <N>` | Maximum pages to process | - |
 | `--page-range <RANGE>` | Page range (e.g., `"0-5,10"`) | - |
-| `--timeout <SECS>` | Request timeout in seconds | `300` |
+| `--timeout <SECS>` | Overall timeout in seconds (submission and polling) | `300` |
 
 ### Output Options
 

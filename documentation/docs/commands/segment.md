@@ -38,7 +38,7 @@ Split multi-document PDFs into logical sections based on a schema. Useful for pr
 | `--max-pages <N>` | Maximum pages to process | - |
 | `--checkpoint-id <ID>` | Checkpoint ID to reuse parsed document | - |
 | `--save-checkpoint` | Save checkpoint for reuse | - |
-| `--timeout <SECS>` | Request timeout in seconds | `300` |
+| `--timeout <SECS>` | Overall timeout in seconds (submission and polling) | `300` |
 
 ### Output Options
 

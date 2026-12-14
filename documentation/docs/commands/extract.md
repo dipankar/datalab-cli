@@ -48,7 +48,7 @@ Use `--checkpoint-id` to reuse a previously parsed document, avoiding redundant 
 | `--page-range <RANGE>` | Page range (e.g., `"0-5,10"`) | - |
 | `--checkpoint-id <ID>` | Checkpoint ID to reuse parsed document | - |
 | `--save-checkpoint` | Save checkpoint for reuse | - |
-| `--timeout <SECS>` | Request timeout in seconds | `300` |
+| `--timeout <SECS>` | Overall timeout in seconds (submission and polling) | `300` |
 
 ### Cache Options
 

@@ -45,6 +45,26 @@ export DATALAB_BASE_URL="https://your-instance.example.com/api/v1"
 
 ---
 
+### DATALAB_MAX_RETRIES
+
+How many times a request is retried after a transient failure (HTTP 429,
+502/503/504 for idempotent requests, connection errors).
+
+| | |
+|---|---|
+| **Required** | No |
+| **Default** | `3` |
+| **Values** | Non-negative integer; `0` disables retries |
+
+```bash
+export DATALAB_MAX_RETRIES=5
+```
+
+Polling a submitted job keeps retrying transient failures until `--timeout`
+regardless of this setting.
+
+---
+
 ### NO_COLOR
 
 Disable colored output in error messages.

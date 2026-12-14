@@ -55,7 +55,7 @@ pub struct ExtractArgs {
     #[arg(long, short, value_name = "FILE", help_heading = "Output Options")]
     pub output: Option<PathBuf>,
 
-    /// Request timeout in seconds
+    /// Overall timeout in seconds (submission and polling)
     #[arg(
         long,
         default_value = "300",
@@ -206,7 +206,7 @@ pub struct ExtractScoreArgs {
     #[arg(long, short, value_name = "FILE", help_heading = "Output Options")]
     pub output: Option<PathBuf>,
 
-    /// Request timeout in seconds
+    /// Overall timeout in seconds (submission and polling)
     #[arg(
         long,
         default_value = "300",

@@ -136,12 +136,36 @@ Progress events stream to **stderr** as JSON:
 
 Use `--quiet` to suppress progress, `--verbose` to force it.
 
+Processing commands submit a job and poll it until it completes; `--timeout`
+(default 300 s) bounds the whole command. Transient failures (HTTP 429,
+502/503/504 on safe requests, connection errors) are retried with backoff, and
+files are streamed rather than loaded into memory.
+
+### Errors and exit codes
+
+When stderr is not a terminal, errors are a single JSON object:
+
+```json
+{"error":"File not found: doc.pdf","code":"FILE_NOT_FOUND","message":"File not found: doc.pdf","hint":"...","exit_code":4}
+```
+
+| Exit code | Meaning |
+|-----------|---------|
+| 0 | Success |
+| 1 | API or processing error |
+| 2 | Usage error or invalid input |
+| 3 | Missing/invalid API key (HTTP 401/403) |
+| 4 | Not found (local file or HTTP 404) |
+| 5 | Rate limited after retries |
+| 6 | Network error or timeout |
+
 ### Environment variables
 
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `DATALAB_API_KEY` | Yes | Your API key |
 | `DATALAB_BASE_URL` | No | Custom API endpoint (for on-prem) |
+| `DATALAB_MAX_RETRIES` | No | Retries for transient failures (default 3, `0` disables) |
 | `NO_COLOR` | No | Disable colored output |
 
 ### Caching

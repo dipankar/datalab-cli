@@ -6,47 +6,31 @@ Reference for exit codes returned by the Datalab CLI.
 
 ## Exit Code Summary
 
-| Code | Meaning | Description |
-|------|---------|-------------|
-| `0` | Success | Command completed successfully |
-| `1` | Error | Command failed |
+| Code | Meaning |
+|------|---------|
+| `0` | Success |
+| `1` | API or processing error (including a failed job) |
+| `2` | Usage error: bad arguments or invalid input (e.g. schema JSON) |
+| `3` | Authentication/configuration error: missing API key, HTTP 401/403 |
+| `4` | Not found: local input file or remote resource (HTTP 404) |
+| `5` | Rate limited (HTTP 429) after automatic retries |
+| `6` | Network error or timeout |
 
----
+Usage errors from argument parsing (unknown flags, missing arguments) also
+exit with `2`. On a non-interactive stderr every error, including usage
+errors, is a single JSON object whose `exit_code` field matches the process
+exit code. See [Errors Reference](errors.md) for error codes.
 
-## Exit Code 0: Success
+| Exit code | Error codes |
+|-----------|-------------|
+| `1` | `API_ERROR` (other statuses), `PROCESSING_FAILED`, `INVALID_RESPONSE`, `JSON_ERROR`, `CACHE_ERROR` |
+| `2` | `USAGE_ERROR`, `INVALID_INPUT` |
+| `3` | `MISSING_API_KEY`, `API_ERROR` with status 401 or 403 |
+| `4` | `FILE_NOT_FOUND`, `API_ERROR` with status 404 |
+| `5` | `RATE_LIMITED` |
+| `6` | `NETWORK_ERROR`, `TIMEOUT`, `API_ERROR` with status 408 |
 
-The command completed successfully.
-
-```bash
-datalab convert document.pdf
-echo $?  # Output: 0
-```
-
-**Indicates**:
-- Document was processed
-- Result was output to stdout
-- No errors occurred
-
----
-
-## Exit Code 1: Error
-
-The command failed.
-
-```bash
-datalab convert nonexistent.pdf
-echo $?  # Output: 1
-```
-
-**Common causes**:
-- File not found
-- Invalid API key
-- Network error
-- Rate limit exceeded
-- Processing error
-- Invalid input
-
-See [Errors Reference](errors.md) for specific error types.
+Before version 0.1.1 every failure exited with `1`.
 
 ---
 
@@ -91,7 +75,13 @@ case $exit_code in
     0)
         echo "Success"
         ;;
-    1)
+    3)
+        echo "Check DATALAB_API_KEY"
+        ;;
+    5|6)
+        echo "Transient failure; retry later"
+        ;;
+    1|2|4)
         echo "Error occurred"
         ;;
     *)
@@ -124,7 +114,7 @@ steps:
     run: process_result result.json
 ```
 
-The pipeline will fail if the `datalab` command returns exit code 1.
+The pipeline will fail if the `datalab` command returns a non-zero exit code.
 
 ---
 

@@ -115,9 +115,9 @@ datalab fill form.pdf --fields '{"name": "John Doe"}' --output filled.pdf
 
 ### For Automation
 
-- **Exit codes**: Proper 0/1 codes for scripting
+- **Exit codes**: distinct codes for usage, auth, not-found, rate-limit and network failures
 - **Error handling**: Clear error messages with suggestions
-- **Rate limit awareness**: Graceful handling with retry info
+- **Retries**: transient failures (429, 502/503/504, connection errors) are retried with backoff
 
 ---
 

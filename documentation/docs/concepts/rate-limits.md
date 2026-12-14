@@ -102,14 +102,28 @@ help: https://documentation.datalab.to/docs/common/limits
 
 ## Handling Rate Limits
 
-### Automatic Retry (Recommended)
+### Automatic Retry
 
-The CLI handles rate limits automatically with exponential backoff. Progress events show retry status:
+The CLI retries transient failures itself, with exponential backoff and jitter:
+
+| Failure | Retried for |
+|---------|-------------|
+| HTTP 429 | All requests (honours a `Retry-After` header given in seconds, up to 120 s) |
+| HTTP 502, 503, 504, request timeouts | Idempotent requests only (GET, PUT, DELETE, and job polling) |
+| Connection failures | All requests (nothing reached the server) |
+
+Job submissions (POST) are not retried on 5xx or timeouts, because the job may
+already have been created. By default each request is retried up to 3 times
+(`DATALAB_MAX_RETRIES`, `0` disables retries). While a job is being polled,
+transient failures are retried until `--timeout` is reached, since the job is
+already running. Each retry emits a progress event:
 
 ```json
-{"type":"poll","status":"rate_limited","elapsed_secs":5.0}
-{"type":"poll","status":"retrying","elapsed_secs":35.0}
+{"type":"retry","attempt":1,"delay_secs":2.0,"reason":"rate_limited"}
 ```
+
+If retries are exhausted the command fails with `RATE_LIMITED` (exit code 5)
+or a network/timeout error (exit code 6).
 
 ### Manual Retry
 

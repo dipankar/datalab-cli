@@ -42,7 +42,7 @@ Extract tracked changes (revisions) from Microsoft Word documents (.docx). Retur
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `--timeout <SECS>` | Request timeout in seconds | `300` |
+| `--timeout <SECS>` | Overall timeout in seconds (submission and polling) | `300` |
 
 ---
 

@@ -18,8 +18,17 @@ help: https://www.datalab.to/app/keys
 ### JSON (Piped)
 
 ```json
-{"error":"Missing API key","code":"MISSING_API_KEY"}
+{"error":"Missing API key. Set DATALAB_API_KEY environment variable","code":"MISSING_API_KEY","message":"Missing API key. Set DATALAB_API_KEY environment variable","hint":"Set your API key:\n  export DATALAB_API_KEY=\"your-api-key\"","exit_code":3}
 ```
+
+| Field | Present | Description |
+|-------|---------|-------------|
+| `error` | always | Human-readable message (stable since 0.1.0) |
+| `code` | always | Machine-readable error code (stable since 0.1.0) |
+| `message` | always | Same as `error` |
+| `hint` | when available | Suggested fix |
+| `status` | HTTP errors | HTTP status code |
+| `exit_code` | always | The process exit code (see [Exit Codes](exit-codes.md)) |
 
 ---
 
@@ -106,8 +115,8 @@ echo '{"fields": [...]}' | jq .
 
 | | |
 |---|---|
-| **Message** | Processing failed: [details] |
-| **Cause** | Document couldn't be processed |
+| **Message** | Processing failed: [details] (request_id: ...) |
+| **Cause** | The job was rejected at submission or finished with `failed` / `success: false` |
 | **Possible causes** | Unsupported format, corrupted file, complex layout |
 
 **Solutions**:
@@ -119,8 +128,8 @@ echo '{"fields": [...]}' | jq .
 
 | | |
 |---|---|
-| **Message** | Request timed out after X seconds |
-| **Cause** | Processing took longer than the timeout |
+| **Message** | Request timed out after X seconds (request_id: ...) |
+| **Cause** | Submission plus polling took longer than `--timeout`. The request ID is included when the job was already submitted |
 | **Solutions** | |
 
 ```bash
@@ -143,7 +152,7 @@ datalab convert document.pdf --mode fast
 | | |
 |---|---|
 | **Message** | Rate limited. Retry after X seconds |
-| **Cause** | Too many requests in a short period |
+| **Cause** | Too many requests in a short period, and the CLI's automatic retries were exhausted |
 | **Solution** | Wait and retry, or reduce request rate |
 
 ```bash
@@ -185,8 +194,8 @@ curl -I https://www.datalab.to/api/v1/health
 
 | | |
 |---|---|
-| **Message** | Cache error: [details] |
-| **Cause** | Error reading/writing cache files |
+| **Message** | I/O error: [details] |
+| **Cause** | Error reading inputs or writing outputs or cache files (the code is kept as `CACHE_ERROR` for compatibility) |
 | **Solutions** | |
 
 ```bash
@@ -201,6 +210,26 @@ df -h ~/.cache/datalab/
 ```
 
 ---
+
+### Response Errors
+
+#### INVALID_RESPONSE
+
+| | |
+|---|---|
+| **Message** | Unexpected API response: [details] |
+| **Cause** | The API returned something the CLI could not interpret (e.g. non-JSON on success, or no `request_check_url`) |
+| **Solution** | Check `DATALAB_BASE_URL`; report a bug if it persists |
+
+### Usage Errors
+
+#### USAGE_ERROR
+
+| | |
+|---|---|
+| **Message** | The argument-parser error, e.g. `unexpected argument '--foo' found` |
+| **Cause** | Unknown flag, missing argument or invalid value |
+| **Solution** | Run `datalab <command> --help`; the full usage text is in `hint` |
 
 ### JSON Errors
 
