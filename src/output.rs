@@ -28,6 +28,11 @@ pub enum ProgressEvent {
         status: String,
         elapsed_secs: f64,
     },
+    Retry {
+        attempt: u32,
+        delay_secs: f64,
+        reason: String,
+    },
     CacheHit {
         cache_key: String,
     },
@@ -117,6 +122,15 @@ impl Progress {
         self.emit(ProgressEvent::Poll {
             status: status.to_string(),
             elapsed_secs: self.start_time.elapsed().as_secs_f64(),
+        });
+    }
+
+    /// Emit retry event (a transient failure is being retried after `delay_secs`)
+    pub fn retry(&self, attempt: u32, delay_secs: f64, reason: &str) {
+        self.emit(ProgressEvent::Retry {
+            attempt,
+            delay_secs,
+            reason: reason.to_string(),
         });
     }
 

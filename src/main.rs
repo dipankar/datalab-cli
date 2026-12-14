@@ -1,17 +1,12 @@
 use clap::{Parser, Subcommand};
+use std::io::IsTerminal;
 use std::process::ExitCode;
 
-mod cache;
-mod client;
-mod commands;
-mod error;
-mod output;
-
-use commands::{
+use datalab_cli::commands::{
     cache as cache_cmd, convert, create_document, extract, files, fill, segment, track_changes,
     workflows,
 };
-use output::{Output, Progress};
+use datalab_cli::output::{Output, Progress};
 
 const LONG_ABOUT: &str = "\
 An unofficial command-line interface for converting, extracting, and processing \
@@ -29,9 +24,14 @@ For detailed documentation, visit: https://documentation.datalab.to/";
 
 const AFTER_HELP: &str = "\
 ENVIRONMENT VARIABLES:
-  DATALAB_API_KEY     API key for authentication (required)
-  DATALAB_BASE_URL    Custom API endpoint for on-premises deployments
-  NO_COLOR            Disable colored output when set
+  DATALAB_API_KEY       API key for authentication (required)
+  DATALAB_BASE_URL      Custom API endpoint for on-premises deployments
+  DATALAB_MAX_RETRIES   Retries for transient failures (default 3, 0 disables)
+  NO_COLOR              Disable colored output when set
+
+EXIT CODES:
+  0 success, 1 API/processing error, 2 usage error, 3 auth/config error,
+  4 not found, 5 rate limited, 6 network error or timeout
 
 EXAMPLES:
   # Convert a PDF to markdown
@@ -55,7 +55,7 @@ For more examples, see: https://documentation.datalab.to/docs/welcome/quickstart
 #[derive(Parser)]
 #[command(
     name = "datalab",
-    author = "Datalab <support@datalab.to>",
+    author = "Dipankar Sarkar",
     version,
     about = "CLI for the Datalab document processing API",
     long_about = LONG_ABOUT,
@@ -192,7 +192,10 @@ enum Commands {
 
 #[tokio::main]
 async fn main() -> ExitCode {
-    let cli = Cli::parse();
+    let cli = match Cli::try_parse() {
+        Ok(cli) => cli,
+        Err(e) => return usage_error(e),
+    };
 
     // Create progress reporter based on flags
     let progress = Progress::new(cli.quiet, cli.verbose);
@@ -219,7 +222,44 @@ async fn main() -> ExitCode {
         Err(e) => {
             progress.error(&e);
             output.error(&e);
-            ExitCode::FAILURE
+            ExitCode::from(e.exit_code())
         }
     }
+}
+
+/// Report a clap parse failure. Help/version go to stdout with exit 0; real
+/// usage errors exit 2, as a JSON object when stderr is not a terminal.
+fn usage_error(e: clap::Error) -> ExitCode {
+    use clap::error::ErrorKind;
+    if matches!(
+        e.kind(),
+        ErrorKind::DisplayHelp
+            | ErrorKind::DisplayVersion
+            | ErrorKind::DisplayHelpOnMissingArgumentOrSubcommand
+    ) {
+        let _ = e.print();
+        return ExitCode::from(e.exit_code() as u8);
+    }
+    if std::io::stderr().is_terminal() {
+        let _ = e.print();
+    } else {
+        let message = e.kind().as_str().map(str::to_string).unwrap_or_else(|| {
+            e.to_string()
+                .lines()
+                .next()
+                .unwrap_or("invalid usage")
+                .trim_start_matches("error: ")
+                .to_string()
+        });
+        let detail = e.render().to_string();
+        let json = serde_json::json!({
+            "error": message,
+            "code": "USAGE_ERROR",
+            "message": message,
+            "hint": detail.trim(),
+            "exit_code": datalab_cli::error::exit_code::USAGE,
+        });
+        eprintln!("{}", json);
+    }
+    ExitCode::from(datalab_cli::error::exit_code::USAGE)
 }

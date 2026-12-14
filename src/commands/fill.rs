@@ -1,5 +1,5 @@
 use crate::cache::Cache;
-use crate::client::{add_form_field, build_form_with_file, DatalabClient};
+use crate::client::{add_form_field, input_form, DatalabClient};
 use crate::error::{DatalabError, Result};
 use crate::output::Progress;
 use base64::Engine;
@@ -146,15 +146,12 @@ pub async fn execute(args: FillArgs, progress: &Progress) -> Result<()> {
         }
     }
 
-    let form = if let Some(ref path) = file_path {
-        let (form, _) = build_form_with_file(path)?;
-        args.add_to_form(form, &fields)
-    } else {
-        let form = Form::new().text("file_url", args.input.clone());
-        args.add_to_form(form, &fields)
+    let make_form = || {
+        let form = input_form(file_path.as_deref(), &args.input)?;
+        Ok(args.add_to_form(form, &fields))
     };
 
-    let result = client.submit_and_poll("fill", form, progress).await?;
+    let result = client.submit_and_poll("fill", make_form, progress).await?;
 
     let file_path_str = file_path.as_ref().map(|p| p.to_string_lossy().to_string());
     cache.set(

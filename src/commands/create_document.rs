@@ -84,12 +84,14 @@ pub async fn execute(args: CreateDocumentArgs, progress: &Progress) -> Result<()
         }
     }
 
-    let form = Form::new()
-        .text("markdown", markdown)
-        .text("output_format", args.output_format.clone());
+    let make_form = || {
+        Ok(Form::new()
+            .text("markdown", markdown.clone())
+            .text("output_format", args.output_format.clone()))
+    };
 
     let result = client
-        .submit_and_poll("create-document", form, progress)
+        .submit_and_poll("create-document", make_form, progress)
         .await?;
 
     cache.set(&cache_key, &result, "create-document", None, None)?;

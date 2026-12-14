@@ -1,5 +1,5 @@
 use crate::cache::Cache;
-use crate::client::{add_form_field, build_form_with_file, DatalabClient};
+use crate::client::{add_form_field, input_form, DatalabClient};
 use crate::error::{DatalabError, Result};
 use crate::output::Progress;
 use clap::Args;
@@ -157,15 +157,14 @@ pub async fn execute(args: ExtractArgs, progress: &Progress) -> Result<()> {
         }
     }
 
-    let form = if let Some(ref path) = file_path {
-        let (form, _) = build_form_with_file(path)?;
-        args.add_to_form(form, &schema)
-    } else {
-        let form = Form::new().text("file_url", args.input.clone());
-        args.add_to_form(form, &schema)
+    let make_form = || {
+        let form = input_form(file_path.as_deref(), &args.input)?;
+        Ok(args.add_to_form(form, &schema))
     };
 
-    let result = client.submit_and_poll("extract", form, progress).await?;
+    let result = client
+        .submit_and_poll("extract", make_form, progress)
+        .await?;
 
     let file_path_str = file_path.as_ref().map(|p| p.to_string_lossy().to_string());
     cache.set(
@@ -234,9 +233,9 @@ pub async fn execute_score(args: ExtractScoreArgs, progress: &Progress) -> Resul
         }
     }
 
-    let form = Form::new().text("checkpoint_id", args.checkpoint_id.clone());
+    let make_form = || Ok(Form::new().text("checkpoint_id", args.checkpoint_id.clone()));
     let result = client
-        .submit_and_poll("extract/score", form, progress)
+        .submit_and_poll("extract/score", make_form, progress)
         .await?;
 
     cache.set(&cache_key, &result, "extract/score", None, None)?;

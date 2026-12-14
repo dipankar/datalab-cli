@@ -57,10 +57,12 @@ impl Cache {
         hex::encode(hasher.finalize())
     }
 
+    /// SHA-256 of a file, streamed so large documents are not read into memory.
     pub fn hash_file(path: &PathBuf) -> Result<String> {
-        let content = fs::read(path)?;
+        let mut file =
+            fs::File::open(path).map_err(|_| DatalabError::FileNotFound(path.clone()))?;
         let mut hasher = Sha256::new();
-        hasher.update(&content);
+        std::io::copy(&mut file, &mut hasher)?;
         Ok(hex::encode(hasher.finalize()))
     }
 

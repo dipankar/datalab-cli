@@ -3,7 +3,6 @@ use crate::error::{DatalabError, Result};
 use crate::output::Progress;
 use clap::{Args, Subcommand};
 use serde_json::json;
-use std::fs;
 use std::path::PathBuf;
 
 #[derive(Subcommand, Debug)]
@@ -198,24 +197,14 @@ async fn download(args: DownloadArgs, progress: &Progress) -> Result<()> {
                 DatalabError::ProcessingFailed("No download URL returned".to_string())
             })?;
 
-        let http_client = reqwest::Client::new();
-        let file_response = http_client.get(download_url).send().await?;
-
-        if !file_response.status().is_success() {
-            return Err(DatalabError::ApiError {
-                status: file_response.status().as_u16(),
-                message: "Failed to download file".to_string(),
-            });
-        }
-
-        let bytes = file_response.bytes().await?;
-        fs::write(&output_path, &bytes)?;
+        // Streams to disk; the API key is not sent to the presigned URL.
+        let size = client.download_to_file(download_url, &output_path).await?;
 
         println!(
             "{}",
             serde_json::to_string_pretty(&json!({
                 "downloaded_to": output_path.to_string_lossy(),
-                "size": bytes.len(),
+                "size": size,
             }))?
         );
     } else {
