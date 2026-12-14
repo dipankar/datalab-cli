@@ -243,20 +243,18 @@ fn usage_error(e: clap::Error) -> ExitCode {
     if std::io::stderr().is_terminal() {
         let _ = e.print();
     } else {
-        let message = e.kind().as_str().map(str::to_string).unwrap_or_else(|| {
-            e.to_string()
-                .lines()
-                .next()
-                .unwrap_or("invalid usage")
-                .trim_start_matches("error: ")
-                .to_string()
-        });
-        let detail = e.render().to_string();
+        let rendered = e.render().to_string();
+        let message = rendered
+            .lines()
+            .next()
+            .unwrap_or("invalid usage")
+            .trim_start_matches("error: ")
+            .to_string();
         let json = serde_json::json!({
             "error": message,
             "code": "USAGE_ERROR",
             "message": message,
-            "hint": detail.trim(),
+            "hint": rendered.trim(),
             "exit_code": datalab_cli::error::exit_code::USAGE,
         });
         eprintln!("{}", json);
