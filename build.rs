@@ -7,7 +7,7 @@ use std::path::PathBuf;
 // This is necessary because the main CLI uses runtime modules
 
 const LONG_ABOUT: &str = "\
-A powerful command-line interface for converting, extracting, and processing \
+An unofficial command-line interface for converting, extracting, and processing \
 documents using the Datalab API.
 
 All commands output JSON to stdout for easy integration with scripts and agents. \
@@ -18,7 +18,7 @@ GETTING STARTED:
   2. Export it: export DATALAB_API_KEY=\"your-key\"
   3. Convert a document: datalab convert document.pdf
 
-For detailed documentation, visit: https://documentation.datalab.to/";
+Datalab API documentation: https://documentation.datalab.to/";
 
 const AFTER_HELP: &str = "\
 ENVIRONMENT VARIABLES:
@@ -36,7 +36,7 @@ For more examples, see: https://documentation.datalab.to/docs/welcome/quickstart
 #[derive(Parser)]
 #[command(
     name = "datalab",
-    author = "Datalab <support@datalab.to>",
+    author = "Dipankar Sarkar",
     version = env!("CARGO_PKG_VERSION"),
     about = "CLI for the Datalab document processing API",
     long_about = LONG_ABOUT,

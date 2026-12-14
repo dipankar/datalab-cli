@@ -9,12 +9,12 @@ This guide covers the different ways to install the Datalab CLI.
 
 ---
 
-## Install from Cargo (Recommended)
+## Install from crates.io (Recommended)
 
 If you have Rust installed, the easiest way to install is via Cargo:
 
 ```bash
-cargo install datalab
+cargo install datalab-cli
 ```
 
 This installs the `datalab` binary to `~/.cargo/bin/`.
@@ -32,7 +32,7 @@ This installs the `datalab` binary to `~/.cargo/bin/`.
 Clone the repository and build:
 
 ```bash
-git clone https://github.com/datalab/datalab-cli
+git clone https://github.com/dipankar/datalab-cli
 cd datalab-cli
 cargo build --release
 ```
@@ -114,7 +114,7 @@ To update to the latest version:
 === "Cargo"
 
     ```bash
-    cargo install datalab --force
+    cargo install datalab-cli --force
     ```
 
 === "From Source"

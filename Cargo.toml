@@ -3,7 +3,7 @@ name = "datalab-cli"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.70"
-description = "A powerful CLI for converting, extracting, and processing documents using the Datalab API"
+description = "Unofficial CLI for converting, extracting, and processing documents with the Datalab API"
 license = "MIT"
 repository = "https://github.com/dipankar/datalab-cli"
 homepage = "https://github.com/dipankar/datalab-cli"
@@ -11,7 +11,7 @@ documentation = "https://github.com/dipankar/datalab-cli#readme"
 readme = "README.md"
 keywords = ["cli", "pdf", "document", "extraction", "markdown"]
 categories = ["command-line-utilities", "text-processing"]
-authors = ["Dipankar <dipankar@datalab.to>"]
+authors = ["Dipankar Sarkar"]
 
 [[bin]]
 name = "datalab"

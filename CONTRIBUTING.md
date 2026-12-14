@@ -176,7 +176,7 @@ src/
 
 - Open a [GitHub issue](https://github.com/dipankar/datalab-cli/issues) for bugs or feature requests
 - Check existing issues before creating new ones
-- For questions, use [GitHub Discussions](https://github.com/dipankar/datalab-cli/discussions)
+- For questions, open an issue as well
 
 ## License
 

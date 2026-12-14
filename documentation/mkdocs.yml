@@ -1,9 +1,9 @@
 site_name: Datalab CLI
-site_description: Command-line interface for the Datalab document processing API
-site_url: https://cli.datalab.to
+site_description: Unofficial command-line interface for the Datalab document processing API
+site_url: https://dipankar.github.io/datalab-cli/
 
-repo_name: datalab/datalab-cli
-repo_url: https://github.com/datalab/datalab-cli
+repo_name: dipankar/datalab-cli
+repo_url: https://github.com/dipankar/datalab-cli
 
 theme:
   name: material
@@ -49,11 +49,11 @@ theme:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/datalab/datalab-cli
+      link: https://github.com/dipankar/datalab-cli
     - icon: fontawesome/solid/globe
       link: https://www.datalab.to
 
-copyright: Copyright &copy; 2024 Datalab
+copyright: Copyright &copy; 2026 Dipankar Sarkar. Unofficial; not affiliated with or endorsed by Datalab.
 
 markdown_extensions:
   - abbr

@@ -14,7 +14,7 @@ use commands::{
 use output::{Output, Progress};
 
 const LONG_ABOUT: &str = "\
-A powerful command-line interface for converting, extracting, and processing \
+An unofficial command-line interface for converting, extracting, and processing \
 documents using the Datalab API.
 
 All commands output JSON to stdout for easy integration with scripts and agents. \

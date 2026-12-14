@@ -1,68 +1,51 @@
-# Datalab CLI
+# datalab-cli
 
-**Convert, extract, and process documents from the command line**
+A command-line interface to the Datalab document API that converts PDFs, images and office documents to Markdown, HTML or JSON, extracts structured data, and fills forms, with JSON output for AI agents and scripts.
 
-[![Crates.io](https://img.shields.io/crates/v/datalab-cli.svg)](https://crates.io/crates/datalab-cli)
-[![CI](https://github.com/dipankar/datalab-cli/workflows/CI/badge.svg)](https://github.com/dipankar/datalab-cli/actions)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/dipankar/datalab-cli/blob/main/LICENSE)
-[![Downloads](https://img.shields.io/crates/d/datalab-cli.svg)](https://crates.io/crates/datalab-cli)
+Unofficial. Not affiliated with or endorsed by Datalab.
 
-[Installation](#installation) | [Quick Start](#quick-start) | [Usage](#usage) | [Documentation](https://github.com/dipankar/datalab-cli/tree/main/documentation)
+[![crates.io](https://img.shields.io/crates/v/datalab-cli.svg)](https://crates.io/crates/datalab-cli)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
----
+## Why
 
-A powerful command-line interface for the [Datalab](https://www.datalab.to) document processing API. Built in Rust for speed and reliability.
+- **Document commands**: `convert`, `extract`, `extract-score`, `segment`, `fill`, `track-changes`, `create-document`, plus `files`, `workflows` and `cache`.
+- **Structured extraction**: pull fields defined by a JSON schema, optionally with confidence scores.
+- **Local cache**: results are cached on disk, so repeating a request does not call the API again.
+- **Agent-friendly**: results as JSON on stdout, progress events as JSON on stderr.
 
-## Features
-
-- **📄 Document Conversion** — Convert PDFs, images, and documents to Markdown, HTML, JSON, or semantic chunks
-- **🔍 Structured Extraction** — Extract data using JSON schemas with confidence scores
-- **📝 Form Filling** — Fill PDF forms programmatically with smart field matching
-- **⚡ Smart Caching** — Local file-based caching reduces API costs on repeated requests
-- **🤖 Agent-Friendly** — JSON output to stdout, progress events to stderr, designed for piping
-- **📊 Progress Streaming** — Real-time JSON progress events for monitoring long operations
-
-## Installation
-
-### From crates.io
+## Install
 
 ```bash
+# From crates.io (installs the `datalab` binary)
 cargo install datalab-cli
+
+# Latest from GitHub
+cargo install --git https://github.com/dipankar/datalab-cli
 ```
 
-### From source
+Build from source:
 
 ```bash
 git clone https://github.com/dipankar/datalab-cli
 cd datalab-cli
-cargo install --path .
+cargo build --release
+# binary: target/release/datalab
 ```
 
-### Pre-built binaries
-
-Download from [GitHub Releases](https://github.com/dipankar/datalab-cli/releases).
-
-## Quick Start
-
-**1. Get your API key** from [datalab.to/app/keys](https://www.datalab.to/app/keys)
-
-**2. Set the environment variable**
+## Quick start
 
 ```bash
+# API key from https://www.datalab.to/app/keys
 export DATALAB_API_KEY="your-api-key"
-```
 
-**3. Convert your first document**
-
-```bash
+# Convert a document; the result is printed as JSON
 datalab convert document.pdf
 ```
 
-That's it! The converted markdown is output as JSON to stdout.
-
 ## Usage
 
-### Convert Documents
+### Convert documents
 
 ```bash
 # Convert to markdown (default)
@@ -81,7 +64,7 @@ datalab convert book.pdf --page-range "0-10"
 datalab convert document.pdf --output result.json
 ```
 
-### Extract Structured Data
+### Extract structured data
 
 ```bash
 # Extract with inline schema
@@ -99,7 +82,7 @@ datalab extract invoice.pdf --schema schema.json
 datalab extract invoice.pdf --schema schema.json --include-scores
 ```
 
-### Fill Forms
+### Fill forms
 
 ```bash
 # Fill a form
@@ -108,7 +91,7 @@ datalab fill application.pdf \
   --output filled.pdf
 ```
 
-### File Management
+### File management
 
 ```bash
 # Upload a file
@@ -121,7 +104,7 @@ datalab files list
 datalab files download file_abc123 --output downloaded.pdf
 ```
 
-### Cache Management
+### Cache management
 
 ```bash
 # View cache stats
@@ -131,7 +114,7 @@ datalab cache stats
 datalab cache clear --older-than 7
 ```
 
-## Output Format
+### Output format
 
 All commands output JSON to **stdout** for easy piping:
 
@@ -153,7 +136,7 @@ Progress events stream to **stderr** as JSON:
 
 Use `--quiet` to suppress progress, `--verbose` to force it.
 
-## Environment Variables
+### Environment variables
 
 | Variable | Required | Description |
 |----------|----------|-------------|
@@ -161,15 +144,15 @@ Use `--quiet` to suppress progress, `--verbose` to force it.
 | `DATALAB_BASE_URL` | No | Custom API endpoint (for on-prem) |
 | `NO_COLOR` | No | Disable colored output |
 
-## Caching
+### Caching
 
-Results are cached locally in `~/.cache/datalab/` to reduce API costs:
+Results are cached locally in `~/.cache/datalab/`:
 
 ```bash
 # First run: calls API
 datalab convert document.pdf
 
-# Second run: instant from cache
+# Second run: served from the cache
 datalab convert document.pdf
 
 # Bypass cache
@@ -178,7 +161,7 @@ datalab convert document.pdf --skip-cache
 
 ## Documentation
 
-Full documentation is available in the [documentation](./documentation) directory. To view locally:
+Full documentation (commands, concepts, tutorials, reference) is in [`documentation/docs/`](documentation/docs/). Preview it locally:
 
 ```bash
 cd documentation
@@ -186,28 +169,10 @@ pip install -r requirements.txt
 mkdocs serve
 ```
 
-## Contributing
+Datalab's own API documentation is at [documentation.datalab.to](https://documentation.datalab.to/).
 
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-```bash
-# Development setup
-git clone https://github.com/dipankar/datalab-cli
-cd datalab-cli
-cargo build
-
-# Run tests
-cargo test
-
-# Run lints
-cargo clippy
-cargo fmt --check
-```
+To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
-
----
-
-Built with Rust | Powered by [Datalab](https://www.datalab.to)
+MIT. See [LICENSE](LICENSE).

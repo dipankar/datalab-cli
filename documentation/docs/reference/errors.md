@@ -356,11 +356,10 @@ datalab convert --help
 datalab convert document.pdf 2>&1 | jq .
 ```
 
-### Contact Support
+### Getting Help
 
-- **Email**: [support@datalab.to](mailto:support@datalab.to)
-- **Documentation**: [documentation.datalab.to](https://documentation.datalab.to)
-- **GitHub Issues**: [github.com/datalab/datalab-cli/issues](https://github.com/datalab/datalab-cli/issues)
+- **CLI bugs**: [github.com/dipankar/datalab-cli/issues](https://github.com/dipankar/datalab-cli/issues)
+- **Datalab API and account questions**: [documentation.datalab.to](https://documentation.datalab.to) or Datalab support ([support@datalab.to](mailto:support@datalab.to))
 
 ---
 

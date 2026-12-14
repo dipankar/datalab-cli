@@ -1,6 +1,8 @@
 # Datalab CLI
 
-A powerful command-line interface for converting, extracting, and processing documents using the [Datalab API](https://www.datalab.to).
+A command-line interface for converting, extracting, and processing documents using the [Datalab API](https://www.datalab.to).
+
+Unofficial. Not affiliated with or endorsed by Datalab.
 
 ---
 
@@ -35,13 +37,13 @@ JSON output to stdout, progress events to stderr. Designed for piping and AI age
 ## Quick Install
 
 ```bash
-cargo install datalab
+cargo install datalab-cli
 ```
 
 Or build from source:
 
 ```bash
-git clone https://github.com/datalab/datalab-cli
+git clone https://github.com/dipankar/datalab-cli
 cd datalab-cli
 cargo build --release
 ```
@@ -121,9 +123,10 @@ datalab fill form.pdf --fields '{"name": "John Doe"}' --output filled.pdf
 
 ## Getting Help
 
-- [GitHub Issues](https://github.com/datalab/datalab-cli/issues) - Bug reports and feature requests
-- [Datalab Documentation](https://documentation.datalab.to) - API documentation
-- [Datalab Support](mailto:support@datalab.to) - Direct support
+- [GitHub Issues](https://github.com/dipankar/datalab-cli/issues) - Bug reports and feature requests for this CLI
+- [Datalab Documentation](https://documentation.datalab.to) - Datalab API documentation
+
+Datalab support handles questions about your Datalab account and the API itself, not this CLI.
 
 ```bash
 # Built-in help
