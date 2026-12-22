@@ -197,6 +197,12 @@ Datalab's own API documentation is at [documentation.datalab.to](https://documen
 
 To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Releasing
+
+1. Move the `[Unreleased]` entries in `CHANGELOG.md` into a new `## [X.Y.Z] - YYYY-MM-DD` section.
+2. Tag the release and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. The release workflow builds the binaries and uses that CHANGELOG section as the GitHub Release notes. If the section is missing, the release job fails and the crates.io publish does not run.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
