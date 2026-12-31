@@ -62,7 +62,15 @@ impl Cache {
         let mut file =
             fs::File::open(path).map_err(|_| DatalabError::FileNotFound(path.clone()))?;
         let mut hasher = Sha256::new();
-        std::io::copy(&mut file, &mut hasher)?;
+        // sha2 0.11 no longer implements std::io::Write, so feed it in chunks.
+        let mut buf = [0u8; 64 * 1024];
+        loop {
+            let n = std::io::Read::read(&mut file, &mut buf)?;
+            if n == 0 {
+                break;
+            }
+            hasher.update(&buf[..n]);
+        }
         Ok(hex::encode(hasher.finalize()))
     }
 
